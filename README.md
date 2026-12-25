@@ -1,5 +1,9 @@
 # cavegs-audit
 
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-24 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/cavegs-audit/commits/main) · **research-os 方法与执行线**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 **3DGS/NeRF 洞穴重建几何审计器** · scouting 04 执行仓 · G2 集成缺口
 
 把「3DGS 与 LiDAR 配准误差 < 10 cm」这类主张变成**可机判**：输入两份点云
