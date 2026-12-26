@@ -1,6 +1,56 @@
 {
   "repo": "cavegs-audit",
-  "protocols_version": "v0.2.0",
-  "note": "对外宣称的量化结论逐条登记；pass@k/pass^k/CI 见 EVAL-005，multiplicity/power/I2/leak 见 STAT-006。空数组表示本仓当前无量化对外结论。",
-  "claims": []
+  "protocols_version": "v0.4.2",
+  "note": "取自 docs/RESULTS.md（2026-12-22）负对照表。判据冻结于 tools/geometry_audit.py；数值为合成点云审计器输出，不是实测隧道数据。",
+  "claims": [
+    {
+      "id": "noise-sigma2cm-p95-0057",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 0.057,
+      "unit": "m (p95)",
+      "reconciled": true,
+      "derivation": "noise σ=2cm → Chamfer 0.032 / p95 0.057 / J3@10cm=1.00，判 PASS",
+      "can_be_quoted": true,
+      "quote_scope": "合成点云负对照，用于证明审计器可过；不得表述为真实隧道精度"
+    },
+    {
+      "id": "dust-drop50-j3-050",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 0.5,
+      "unit": "J3@10cm 覆盖率",
+      "reconciled": true,
+      "derivation": "dust 丢 50% → Chamfer 0.074 / p95 0.433 / J3=0.50，判 FAIL，归因覆盖不全（ref→recon）非几何错",
+      "can_be_quoted": true,
+      "quote_scope": "必须同时给出「非几何错」归因，否则会误读为几何精度不足"
+    },
+    {
+      "id": "outlier-10pct-p95-281",
+      "kind": "quant_claim",
+      "evidence": "docs/RESULTS.md",
+      "source_date": "2026-12-22",
+      "value": 2.81,
+      "unit": "m (p95)",
+      "reconciled": true,
+      "derivation": "outlier 10% 伪影（柱面外 2–4 m 环带）→ Chamfer 0.136 / p95 2.81 / J3=0.91，判 FAIL",
+      "can_be_quoted": true,
+      "quote_scope": "说明 p95 对伪影极敏感，可引用为「用 p95 单指标会误判」的依据"
+    },
+    {
+      "id": "occlusion-robust-refuted",
+      "kind": "general",
+      "evidence": "docs/RESULTS.md",
+      "note": "「对 50% 遮挡稳健」在 J3 口径 REFUTED（dust J3=0.50）；若要论证遮挡稳健须改「可见表面」口径，而该口径不在预注册内，需重新预注册后才能宣称。"
+    },
+    {
+      "id": "axial-shift-not-negative-control",
+      "kind": "general",
+      "evidence": "docs/RESULTS.md",
+      "note": "轴向平移 0.30 m 在圆柱隧道上 Chamfer 仅 0.05（表面自匹配），不能当负对照，必须径向偏移。属方法学结论，防止后续复现用错负对照。"
+    }
+  ],
+  "unregistered_note": "调参史中的 inf 丢弃、环带改址均属缺陷修复记录，不入 claim。"
 }
